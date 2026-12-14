@@ -20,6 +20,12 @@ A lightweight PHP + MySQL CMS powering the AIRewardrop agent website. The system
 - **Extensible service layer** (`app/Services`) for additional content modules and integrations.
 - **Inline admin editing**: authenticated admins can toggle an in-page editing mode, adjust texts/URLs/images, and upload media directly from the frontend.
 
+## How a product reaches the site
+
+An editor maintains the product in the [admin form](app/Views/admin/products/form.php) and can reuse an image from the media library. When a visitor opens `/products/{slug}`, the [public router](public/index.php) passes the slug to [PageController](app/Controllers/PageController.php). The controller loads the product and renders the [PHP template](app/Views/public/product.php).
+
+This separation matters during recovery. The [release manifest](production.sha256) verifies the application files. A complete site also needs its database and uploaded media.
+
 ## Production and recovery
 
 Serve only the `public/` directory through PHP-FPM. The deployed CMS uses MySQL, the schema and seed helpers in `database/`, and the PHP application and templates in `app/`. The production installation is already initialized and has no web installer.
